@@ -1,0 +1,10 @@
+{
+  "data preparation": 3.3,
+  "photo features (cached)": 49.1,
+  "decision tree: parameter search": 39.4,
+  "decision tree: photo model and checks": 8.5,
+  "random forest: parameter search": 1288.7,
+  "random forest: final fit and save": 294.4,
+  "random forest: photo model": 121.3,
+  "save forest with photo model": 0.2
+}

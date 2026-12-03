@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+:root {
+  --page: #f4f4f2;
+  --card: #ffffff;
+  --ink: #171717;
+  --ink-muted: #62625e;
+  --edge: #e3e3df;
+  --edge-strong: #bdbdb7;
+  --brand: #185fa5;
+  --brand-soft: #e6f1fb;
+  --on-brand: #ffffff;
+  --positive: #3b6d11;
+  --negative: #a32d2d;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #111110;
+    --card: #1c1c1b;
+    --ink: #ededeb;
+    --ink-muted: #a3a39d;
+    --edge: #30302e;
+    --edge-strong: #52524e;
+    --brand: #85b7eb;
+    --brand-soft: #12324f;
+    --on-brand: #042c53;
+    --positive: #97c459;
+    --negative: #f09595;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-surface: var(--card);
+  --color-muted: var(--ink-muted);
+  --color-line: var(--edge);
+  --color-line-strong: var(--edge-strong);
+  --color-accent: var(--brand);
+  --color-accent-soft: var(--brand-soft);
+  --color-on-accent: var(--on-brand);
+  --color-good: var(--positive);
+  --color-bad: var(--negative);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+}
+
+@layer components {
+  .label {
+    @apply mb-1 block text-muted;
+  }
+  .field {
+    @apply w-full rounded-lg border border-line-strong bg-surface px-3 py-2;
+  }
+  .button {
+    @apply cursor-pointer rounded-lg border border-line-strong px-4 py-2 disabled:cursor-wait disabled:opacity-60;
+  }
+  .button-primary {
+    @apply border-accent bg-accent font-medium text-on-accent;
+  }
+  .chip {
+    @apply cursor-pointer rounded-lg border border-line px-2.5 py-1 aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent;
+  }
+  .figure {
+    @apply my-1 text-2xl font-medium tabular-nums;
+  }
+}
