@@ -62,13 +62,33 @@ body {
   .button {
     @apply cursor-pointer rounded-lg border border-line-strong px-4 py-2 disabled:cursor-wait disabled:opacity-60;
   }
-  .button-primary {
-    @apply border-accent bg-accent font-medium text-on-accent;
-  }
   .chip {
     @apply cursor-pointer rounded-lg border border-line px-2.5 py-1 aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent;
+  }
+  .data-table {
+    @apply w-full whitespace-nowrap tabular-nums;
+  }
+  .data-table th,
+  .data-table td {
+    @apply border-b border-line px-2 py-1.5 text-right;
+  }
+  .data-table thead th {
+    @apply font-normal text-muted;
+  }
+  .data-table tbody th {
+    @apply font-normal;
+  }
+  .data-table th:first-child {
+    @apply text-left;
+  }
+  .data-table tr[data-best] {
+    @apply bg-accent-soft font-medium;
   }
   .figure {
     @apply my-1 text-2xl font-medium tabular-nums;
   }
+}
+
+@utility button-primary {
+  @apply border-accent bg-accent font-medium text-on-accent;
 }
