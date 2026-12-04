@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Section } from "@/components/theory/Section";
+import { Slideshow } from "@/components/theory/Slideshow";
 import { Bars, decimal, ScoreTable } from "@/components/theory/Tables";
 import {
   EXAMPLE_NAMES,
@@ -43,6 +44,13 @@ const PREPARATION = [
   "Atsitiktinis padalijimas: apmokymo 8 244 (80 %), validavimo 1 031 (10 %), testavimo 1 030 (10 %).",
 ];
 
+const photoRows = (set: string) =>
+  PHOTO_RESULTS.filter((row) => row.set === set).map((row) => ({
+    ...row,
+    cells: [row.model, row.count],
+    best: row.model === "Miškas + nuotraukos",
+  }));
+
 export default function TheoryPage() {
   return (
     <main lang="lt" className="mx-auto w-full max-w-6xl px-4 py-8 text-xl">
@@ -53,7 +61,7 @@ export default function TheoryPage() {
         </p>
       </header>
 
-      <div className="space-y-3">
+      <Slideshow>
         <Section title="Sistemos eiga">
           <ol className="grid gap-2 md:grid-cols-5">
             {PIPELINE.map((step, index) => (
@@ -156,6 +164,9 @@ export default function TheoryPage() {
               pridedama prie miško prognozės.
             </li>
           </ol>
+        </Section>
+
+        <Section title="CLIP: užklausos ir koeficientai">
           <div className="overflow-x-auto">
             <table className="data-table">
               <caption className="mb-1 text-left text-base text-muted">
@@ -184,7 +195,7 @@ export default function TheoryPage() {
           <p>Didžiausią įtaką pataisai turi prabangos balas.</p>
         </Section>
 
-        <Section title="Parametrų parinkimas">
+        <Section title="Parametrų parinkimas: sprendimų medis">
           <p>
             Parametrai parinkti pagal mažiausią MSE validavimo imtyje. Geriausia
             eilutė paryškinta.
@@ -202,6 +213,9 @@ export default function TheoryPage() {
             validavimo (39,10 %): tai persimokymas. Didesnis minSamplesSplit jį
             sumažina.
           </p>
+        </Section>
+
+        <Section title="Parametrų parinkimas: atsitiktinis miškas">
           <ScoreTable
             caption="Atsitiktinis miškas: 5 geriausi iš 27 derinių (medžiai / maxDepth / minSamplesLeaf), validavimo imtis"
             columns={["Parametrai"]}
@@ -223,6 +237,9 @@ export default function TheoryPage() {
               best: row.model === "Atsitiktinis miškas",
             }))}
           />
+        </Section>
+
+        <Section title="Medis prieš mišką: testavimo imtis">
           <div className="grid gap-5 md:grid-cols-2">
             <Bars
               title="Testavimo MAPE (mažiau geriau)"
@@ -248,6 +265,9 @@ export default function TheoryPage() {
             38,65 % iki 29,18 %, o vidutinę absoliučią – maždaug 58 500 €. R²
             abiejų modelių panašus (0,63).
           </p>
+        </Section>
+
+        <Section title="Medis prieš mišką: prognozės">
           <figure>
             <Image
               src="/teorija/scatter.png"
@@ -264,15 +284,19 @@ export default function TheoryPage() {
           </figure>
         </Section>
 
-        <Section title="Rezultatai su nuotraukomis">
+        <Section title="Rezultatai su nuotraukomis: validavimas">
           <ScoreTable
-            caption="Validavimo ir testavimo imtys"
-            columns={["Imtis", "Modelis", "Objektų"]}
-            rows={PHOTO_RESULTS.map((row) => ({
-              ...row,
-              cells: [row.set, row.model, row.count],
-              best: row.model === "Miškas + nuotraukos",
-            }))}
+            caption="Validavimo imtis"
+            columns={["Modelis", "Objektų"]}
+            rows={photoRows("Validavimo")}
+          />
+        </Section>
+
+        <Section title="Rezultatai su nuotraukomis: testavimas">
+          <ScoreTable
+            caption="Testavimo imtis"
+            columns={["Modelis", "Objektų"]}
+            rows={photoRows("Testavimo")}
           />
           <p>
             Su nuotraukų pataisa testavimo MAPE sumažėja nuo 29,18 % iki 26,44
@@ -289,7 +313,7 @@ export default function TheoryPage() {
           <div className="overflow-x-auto">
             <table className="data-table">
               <caption className="mb-1 text-left text-base text-muted">
-                Du testavimo imties objektai ir butas Kaune
+                Du testavimo imties objektai ir butas Kaune (domoplius.lt)
               </caption>
               <thead>
                 <tr>
@@ -314,15 +338,11 @@ export default function TheoryPage() {
             </table>
           </div>
           <p>
-            Kotedžo paklaidą nuotraukos sumažino nuo 19,3 % iki 1,4 %, o vilos
-            ir Kauno buto paklaidos šiek tiek padidėjo.
-          </p>
-          <p className="text-muted">
-            Butas Kaune (domoplius.lt skelbimas) yra už mokymo srities ribų:
-            modelis apmokytas tik Pietų Ispanijos duomenimis.
+            Nuotraukos padėjo tik kotedžui (19,3 % → 1,4 %). Kaunas – už mokymo
+            srities ribų.
           </p>
         </Section>
-      </div>
+      </Slideshow>
     </main>
   );
 }
